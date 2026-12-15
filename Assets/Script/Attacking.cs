@@ -1,27 +1,26 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-
 public class Attacking : MonoBehaviour
 {
     [SerializeField] private float Range = 2f;
     [SerializeField] private int DMG = 1;
+    [SerializeField] private LayerMask enemyLayer;
 
     public void OnLeftClick(InputAction.CallbackContext context)
     {
-        RaycastHit2D hit = Physics2D.Raycast(
-        transform.position,   // Start position
-        Vector2.right,        // Direction
-        Range                    // Distance
-        );
-
-        if (hit.collider != null)
-        {
-            Debug.Log("Hit: " + hit.collider.gameObject.name);
-        }
-
         if (context.performed)
         {
-            print("Left Click");
+            Collider2D enemy = Physics2D.OverlapCircle(transform.position, Range, enemyLayer);
+
+            if (enemy != null)
+            {
+                EnemyAI DMGAI = enemy.GetComponent<EnemyAI>();
+
+                DMGAI.TakeDamage(DMG);
+                
+            }
+
+            // print("Left Click");
         }
     }
 

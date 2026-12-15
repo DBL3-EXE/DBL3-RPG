@@ -50,7 +50,7 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    void TakeDamage(int DMG)
+    public void TakeDamage(int DMG)
     {
         HP -= DMG;
         if (HP <= 0)
