@@ -1,17 +1,41 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class MouseTracker : MonoBehaviour
+public class Attacking : MonoBehaviour
 {
-    void Update()
+    [SerializeField] private float Range = 2f;
+    [SerializeField] private int DMG = 1;
+
+    public void OnLeftClick(InputAction.CallbackContext context)
     {
-        // check if there is a mouse connected so no error
-        if (Mouse.current != null)
+        RaycastHit2D hit = Physics2D.Raycast(
+        transform.position,   // Start position
+        Vector2.right,        // Direction
+        Range                    // Distance
+        );
+
+        if (hit.collider != null)
         {
-            // x, y | 950, 530 = middle
-            Vector2 mousePos = Mouse.current.position.ReadValue();
-            Debug.Log($"Mouse Position: {mousePos}");
-            
+            Debug.Log("Hit: " + hit.collider.gameObject.name);
         }
+
+        if (context.performed)
+        {
+            print("Left Click");
+        }
+    }
+
+    public void OnRightClick(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            print("Right Click");
+        }
+    }
+
+
+    void OnDrawGizmos()
+    {
+        Gizmos.DrawWireSphere(transform.position, Range);
     }
 }
