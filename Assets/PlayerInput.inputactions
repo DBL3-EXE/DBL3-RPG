@@ -16,13 +16,22 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "Mouse",
-                    "type": "Value",
-                    "id": "2084cbb6-e3a9-4706-b43f-52ce18db006a",
-                    "expectedControlType": "Vector2",
+                    "name": "LeftClick",
+                    "type": "Button",
+                    "id": "6a245e99-83cd-4066-bd3b-544f29d9205a",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": true
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "RightClick",
+                    "type": "Button",
+                    "id": "306948d9-ed16-4e0c-a453-4f19a4564712",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -82,59 +91,26 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "2D Vector",
-                    "id": "fd92d71f-f66a-4681-99e1-a7c06fd23e4d",
-                    "path": "2DVector",
+                    "name": "",
+                    "id": "a891924b-2f5b-417b-974f-1d172031be15",
+                    "path": "<Mouse>/leftButton",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Mouse",
-                    "isComposite": true,
+                    "action": "LeftClick",
+                    "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "Up",
-                    "id": "7f05c6af-33da-486a-9bf2-210bbc81d9d4",
-                    "path": "<Mouse>/delta/up",
+                    "name": "",
+                    "id": "b181d820-3cd3-4e07-bc1e-fcf586121780",
+                    "path": "<Mouse>/rightButton",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Mouse",
+                    "action": "RightClick",
                     "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "Down",
-                    "id": "5c94a12a-b66b-46a6-a325-a9895924b483",
-                    "path": "<Mouse>/delta/down",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Mouse",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "Left",
-                    "id": "02d29150-bbdd-425f-ab3f-2b19b7e3f23d",
-                    "path": "<Mouse>/delta/left",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Mouse",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "Right",
-                    "id": "7cf3dc1e-e114-4c0c-a789-279dadbd7194",
-                    "path": "<Mouse>/delta/right",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Mouse",
-                    "isComposite": false,
-                    "isPartOfComposite": true
+                    "isPartOfComposite": false
                 }
             ]
         }
